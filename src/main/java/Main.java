@@ -1,13 +1,21 @@
-import com.jors.model.Categoria;
-import com.jors.model.Producto;
+import java.sql.Connection;
+import java.sql.SQLException;
+
+import com.jors.dao.ConexionDB;
 
 public class Main {
     public static void main(String[] args) {
-        Producto producto = new Producto("lapiz", 0.30, Categoria.UTILES, "El lapiz de la marca Big", 30);
-        producto.setId(1);
-        producto.asignarCodigo();
-        String codigoProducto = producto.getCodigo();
-        System.out.println(codigoProducto);
-        System.out.println(codigoProducto.length());
+        System.out.println("Intentando conectar a la base de datos...");
+
+        // try-with-resources cierra la conexión automáticamente al terminar el bloque
+        try (Connection conn = ConexionDB.obtenerConexion()) {
+            if (conn != null && !conn.isClosed()) {
+                System.out.println("¡Conexión exitosa a: " + conn.getCatalog() + "!");
+            }
+        } catch (SQLException e) {
+            System.err.println("Error al conectar con la base de datos:");
+            System.err.println("Mensaje: " + e.getMessage());
+            System.err.println("Código de error SQL: " + e.getErrorCode());
+        }
     }
 }
