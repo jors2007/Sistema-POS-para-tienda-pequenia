@@ -27,7 +27,7 @@ public class VentaDAO {
         }
     }
 
-    public List<Venta> obtenerTodas(){
+    public List<Venta> obtenerTodas() throws SQLException {
         List<Venta> ventas = new ArrayList<>();
 
 
